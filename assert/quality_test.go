@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	assert "github.com/ethiner/equify"
+	"github.com/ethiner/equify/assert"
 	"github.com/ethiner/equify/require"
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"

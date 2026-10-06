@@ -4,7 +4,7 @@ package require
 import (
 	"fmt"
 
-	assert "github.com/ethiner/equify"
+	"github.com/ethiner/equify/assert"
 	"github.com/google/go-cmp/cmp"
 	testify "github.com/stretchr/testify/require"
 )
