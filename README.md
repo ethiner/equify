@@ -17,10 +17,10 @@ equify combines the familiar API of [testify](https://github.com/stretchr/testif
 Requires **Go 1.21 or later**. The minimum follows the requirements of the pinned dependencies: testify v1.11.1 requires Go 1.17, while go-cmp v0.7.0 requires Go 1.21.
 
 ```sh
-go get github.com/ethiner/equify@v0.1.1
+go get github.com/ethiner/equify@latest
 ```
 
-Import the root package as `assert` and the `require` subpackage as shown below.
+Import the `assert` and `require` subpackages as shown below.
 
 ## Quick start
 
@@ -183,7 +183,7 @@ Changes to the `Equal`/`NotEqual` family apply to package functions, assertion m
 This initial implementation targets **testify v1.11.1** package function signatures and the assertion methods available through `New(t)`.
 
 - equify's `*Assertions` is a different type from upstream's `*Assertions`. Code accepting the upstream concrete type needs adaptation.
-- Assertions created internally by `testify/suite` still use testify. Call equify functions or create a equify instance explicitly to use its comparisons.
+- Assertions created internally by `testify/suite` still use testify. Call equify functions or create an equify instance explicitly to use its comparisons.
 - This library does not provide replacements for `testify/mock` or `testify/suite`.
 - Failure output follows testify's layout, but diff bodies are not byte-for-byte identical.
 
@@ -207,7 +207,7 @@ go test ./...
 go vet ./...
 ```
 
-CI runs tests and `go vet` on Linux and Windows with Go 1.21, the previous stable Go release (`oldstable`), and the latest stable release (`stable`), following testify's approach of testing both the minimum supported version and current releases. A separate Linux job checks `gofmt`, generated wrappers, module metadata, and race detection. To collect coverage across packages (including `require` calls from root tests):
+CI runs tests and `go vet` on Linux and Windows with Go 1.21, the previous stable Go release (`oldstable`), and the latest stable release (`stable`), following testify's approach of testing both the minimum supported version and current releases. A separate Linux job checks `gofmt`, generated wrappers, module metadata, and race detection. To collect coverage across packages (including `require` calls from the `assert` package tests):
 
 ```sh
 go test -count=1 -timeout=5m '-coverpkg=./...' '-coverprofile=coverage.out' ./...

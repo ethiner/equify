@@ -17,10 +17,10 @@ equify は、[testify](https://github.com/stretchr/testify) の呼び出し方�
 Go **1.21 以降**が必要です。最低バージョンは固定した依存先の要求に合わせています。testify v1.11.1 は Go 1.17、go-cmp v0.7.0 は Go 1.21 を要求します。
 
 ```sh
-go get github.com/ethiner/equify@v0.1.1
+go get github.com/ethiner/equify@latest
 ```
 
-以下の例のように、ルートパッケージを `assert` として、サブパッケージを `require` として import します。
+以下の例のように、`assert` と `require` のサブパッケージを import します。
 
 ## まず使ってみる
 
@@ -207,7 +207,7 @@ go test ./...
 go vet ./...
 ```
 
-CI は testify と同様に最低対応バージョンと現行の安定版を検証する方針です。Linux・Windows と Go 1.21・一つ前の安定版（`oldstable`）・最新安定版（`stable`）の組み合わせでテストと `go vet` を実行します。別の Linux ジョブで `gofmt`、生成コード、モジュール情報の整合性、race 検出も確認します。ルートのテストから呼び出す `require` を含めて、パッケージ横断のカバレッジを取得するには次を実行してください。
+CI は testify と同様に最低対応バージョンと現行の安定版を検証する方針です。Linux・Windows と Go 1.21・一つ前の安定版（`oldstable`）・最新安定版（`stable`）の組み合わせでテストと `go vet` を実行します。別の Linux ジョブで `gofmt`、生成コード、モジュール情報の整合性、race 検出も確認します。`assert` パッケージのテストから呼び出す `require` を含めて、パッケージ横断のカバレッジを取得するには次を実行してください。
 
 ```sh
 go test -count=1 -timeout=5m '-coverpkg=./...' '-coverprofile=coverage.out' ./...
